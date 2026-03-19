@@ -1,10 +1,14 @@
 #include <LiquidCrystal_I2C.h>
 LiquidCrystal_I2C lcd(0x27, 20, 4);
 
-Adafruit_LiquidCrystal lcd(0);
+
 
 void setup() {
   Serial.begin(9600);
+
+  
+  lcd.init();  // initialize the lcd
+  lcd.backlight();
   
   lcd.begin(16, 2);
   lcd.print("Tensione: ");
